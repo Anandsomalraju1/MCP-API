@@ -1,0 +1,23 @@
+{
+  "auto_backup": true,
+  "validation_strict": true,
+  "format_on_save": true,
+  "categories": {
+    "weather": {
+      "enabled": true,
+      "agent": "WeatherAgent"
+    },
+    "crypto": {
+      "enabled": true,
+      "agent": "CryptoAgent"
+    },
+    "social": {
+      "enabled": true,
+      "agent": "SocialAgent"
+    },
+    "finance": {
+      "enabled": true,
+      "agent": "FinanceAgent"
+    }
+  }
+}

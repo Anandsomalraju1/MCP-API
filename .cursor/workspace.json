@@ -1,0 +1,183 @@
+{
+  "name": "JWT API Testing Workspace",
+  "description": "Workspace with JWT API testing Slash commands",
+  "version": "1.0.0",
+  "slash_commands": {
+    "enabled": true,
+    "commands": [
+      {
+        "command": "/jwt_quick_test",
+        "title": "Quick API Test",
+        "description": "Quick test of a public API endpoint",
+        "handler": "python scripts/jwt_api_commands.py jwt_quick_test",
+        "args": {
+          "url": {
+            "type": "string",
+            "description": "API endpoint URL to test",
+            "default": "https://httpbin.org/get"
+          },
+          "method": {
+            "type": "string",
+            "description": "HTTP method",
+            "default": "GET"
+          }
+        }
+      },
+      {
+        "command": "/jwt_test_api",
+        "title": "JWT API Test",
+        "description": "Test an API endpoint with JWT authentication",
+        "handler": "python scripts/jwt_api_commands.py jwt_test_api",
+        "args": {
+          "url": {
+            "type": "string",
+            "description": "API endpoint URL to test",
+            "required": true
+          },
+          "method": {
+            "type": "string",
+            "description": "HTTP method (GET, POST, PUT, DELETE)",
+            "default": "GET"
+          },
+          "jwt_token": {
+            "type": "string",
+            "description": "JWT token for authentication"
+          },
+          "headers": {
+            "type": "object",
+            "description": "Additional HTTP headers"
+          },
+          "data": {
+            "type": "object",
+            "description": "Request body data for POST/PUT requests"
+          }
+        }
+      },
+      {
+        "command": "/jwt_generate_token",
+        "title": "Generate JWT Token",
+        "description": "Generate a JWT token for API authentication",
+        "handler": "python scripts/jwt_api_commands.py jwt_generate_token",
+        "args": {
+          "type": {
+            "type": "string",
+            "description": "JWT token type (standard, auth0, firebase)",
+            "default": "standard"
+          },
+          "payload": {
+            "type": "object",
+            "description": "JWT payload data"
+          },
+          "secret": {
+            "type": "string",
+            "description": "Secret key for JWT signing"
+          },
+          "algorithm": {
+            "type": "string",
+            "description": "JWT signing algorithm",
+            "default": "HS256"
+          }
+        }
+      },
+      {
+        "command": "/jwt_test_multiple",
+        "title": "Test Multiple APIs",
+        "description": "Test multiple API endpoints from configuration file",
+        "handler": "python scripts/jwt_api_commands.py jwt_test_multiple",
+        "args": {
+          "config_file": {
+            "type": "string",
+            "description": "Path to configuration file with API endpoints",
+            "default": "configs/sample_api_tests.json"
+          }
+        }
+      },
+      {
+        "command": "/jwt_auth0_test",
+        "title": "Auth0 JWT Test",
+        "description": "Generate Auth0 JWT and test API endpoint",
+        "handler": "python scripts/jwt_api_commands.py jwt_auth0_test",
+        "args": {
+          "url": {
+            "type": "string",
+            "description": "API endpoint URL to test",
+            "required": true
+          },
+          "client_id": {
+            "type": "string",
+            "description": "Auth0 client ID",
+            "required": true
+          },
+          "client_secret": {
+            "type": "string",
+            "description": "Auth0 client secret",
+            "required": true
+          },
+          "audience": {
+            "type": "string",
+            "description": "Auth0 audience",
+            "required": true
+          },
+          "domain": {
+            "type": "string",
+            "description": "Auth0 domain",
+            "required": true
+          },
+          "method": {
+            "type": "string",
+            "description": "HTTP method",
+            "default": "GET"
+          }
+        }
+      },
+      {
+        "command": "/jwt_firebase_test",
+        "title": "Firebase JWT Test",
+        "description": "Generate Firebase JWT and test API endpoint",
+        "handler": "python scripts/jwt_api_commands.py jwt_firebase_test",
+        "args": {
+          "url": {
+            "type": "string",
+            "description": "API endpoint URL to test",
+            "required": true
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Firebase project ID",
+            "required": true
+          },
+          "private_key": {
+            "type": "string",
+            "description": "Firebase private key",
+            "required": true
+          },
+          "client_email": {
+            "type": "string",
+            "description": "Firebase service account email",
+            "required": true
+          },
+          "method": {
+            "type": "string",
+            "description": "HTTP method",
+            "default": "GET"
+          }
+        }
+      }
+    ]
+  },
+  "keybindings": {
+    "ctrl+shift+q": "/jwt_quick_test",
+    "ctrl+shift+j": "/jwt_test_api",
+    "ctrl+shift+t": "/jwt_generate_token",
+    "ctrl+shift+m": "/jwt_test_multiple",
+    "ctrl+shift+a": "/jwt_auth0_test",
+    "ctrl+shift+f": "/jwt_firebase_test"
+  },
+  "settings": {
+    "jwt_api_testing.enabled": true,
+    "jwt_api_testing.auto_save_results": true,
+    "jwt_api_testing.default_timeout": 30,
+    "jwt_api_testing.show_headers": true,
+    "jwt_api_testing.pretty_print": true
+  }
+} 

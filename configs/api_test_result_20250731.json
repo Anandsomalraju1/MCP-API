@@ -1,0 +1,11 @@
+{
+  "status_code": null,
+  "response_time": null,
+  "headers": {},
+  "data": "HTTPSConnectionPool(host='api.example.com', port=443): Max retries exceeded with url: /protected (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x105fd9c10>: Failed to establish a new connection: [Errno 8] nodename nor servname provided, or not known'))",
+  "success": false,
+  "url": "https://api.example.com/protected",
+  "method": "GET",
+  "timestamp": "2025-07-31T20:12:50.754761",
+  "error": "HTTPSConnectionPool(host='api.example.com', port=443): Max retries exceeded with url: /protected (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x105fd9c10>: Failed to establish a new connection: [Errno 8] nodename nor servname provided, or not known'))"
+}

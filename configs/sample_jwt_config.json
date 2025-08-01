@@ -1,0 +1,26 @@
+{
+  "name": "Sample JWT Config",
+  "description": "Sample JWT token generation configuration",
+  "jwt_types": {
+    "standard": {
+      "payload": {
+        "user_id": "12345",
+        "username": "testuser",
+        "role": "user"
+      },
+      "secret": "your-secret-key-here",
+      "algorithm": "HS256"
+    },
+    "auth0": {
+      "client_id": "your-auth0-client-id",
+      "client_secret": "your-auth0-client-secret",
+      "audience": "https://your-api.com",
+      "domain": "your-domain.auth0.com"
+    },
+    "firebase": {
+      "project_id": "your-firebase-project-id",
+      "private_key": "your-firebase-private-key",
+      "client_email": "your-service-account@project.iam.gserviceaccount.com"
+    }
+  }
+}

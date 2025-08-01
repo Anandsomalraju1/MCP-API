@@ -1,0 +1,11 @@
+{
+  "enabled_hooks": [
+    "weather",
+    "crypto",
+    "social",
+    "finance"
+  ],
+  "auto_validate": true,
+  "auto_format": true,
+  "prompt_templates": {}
+}

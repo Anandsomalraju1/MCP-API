@@ -1,0 +1,65 @@
+{
+  "extensions": {
+    "jwt-api-testing": {
+      "name": "JWT API Testing",
+      "version": "1.0.0",
+      "description": "JWT token generation and API testing Slash commands for Cursor IDE",
+      "author": "JWT API Testing System",
+      "repository": "https://github.com/your-repo/jwt-api-testing",
+      "main": "scripts/jwt_api_commands.py",
+      "slash_commands": {
+        "/jwt_quick_test": {
+          "title": "Quick API Test",
+          "description": "Quick test of a public API endpoint",
+          "handler": "jwt_quick_test",
+          "args": ["url", "method"]
+        },
+        "/jwt_test_api": {
+          "title": "JWT API Test",
+          "description": "Test an API endpoint with JWT authentication",
+          "handler": "jwt_test_api",
+          "args": ["url", "method", "jwt_token", "headers", "data"]
+        },
+        "/jwt_generate_token": {
+          "title": "Generate JWT Token",
+          "description": "Generate a JWT token for API authentication",
+          "handler": "jwt_generate_token",
+          "args": ["type", "payload", "secret", "algorithm"]
+        },
+        "/jwt_test_multiple": {
+          "title": "Test Multiple APIs",
+          "description": "Test multiple API endpoints from configuration file",
+          "handler": "jwt_test_multiple",
+          "args": ["config_file"]
+        },
+        "/jwt_auth0_test": {
+          "title": "Auth0 JWT Test",
+          "description": "Generate Auth0 JWT and test API endpoint",
+          "handler": "jwt_auth0_test",
+          "args": ["url", "client_id", "client_secret", "audience", "domain", "method"]
+        },
+        "/jwt_firebase_test": {
+          "title": "Firebase JWT Test",
+          "description": "Generate Firebase JWT and test API endpoint",
+          "handler": "jwt_firebase_test",
+          "args": ["url", "project_id", "private_key", "client_email", "method"]
+        }
+      },
+      "keybindings": {
+        "ctrl+shift+q": "/jwt_quick_test",
+        "ctrl+shift+j": "/jwt_test_api",
+        "ctrl+shift+t": "/jwt_generate_token",
+        "ctrl+shift+m": "/jwt_test_multiple",
+        "ctrl+shift+a": "/jwt_auth0_test",
+        "ctrl+shift+f": "/jwt_firebase_test"
+      },
+      "settings": {
+        "jwt_api_testing.enabled": true,
+        "jwt_api_testing.auto_save_results": true,
+        "jwt_api_testing.default_timeout": 30,
+        "jwt_api_testing.show_headers": true,
+        "jwt_api_testing.pretty_print": true
+      }
+    }
+  }
+} 

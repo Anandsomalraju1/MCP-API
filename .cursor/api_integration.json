@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "name": "API Management Hooks",
+  "description": "Hooks for managing APIs through Claude prompts",
+  "commands": {
+    "add_weather_api": {
+      "title": "API Management: Add Weather API",
+      "command": "add_weather_api",
+      "category": "API Management"
+    },
+    "add_crypto_api": {
+      "title": "API Management: Add Crypto API",
+      "command": "add_crypto_api",
+      "category": "API Management"
+    },
+    "add_social_api": {
+      "title": "API Management: Add Social API",
+      "command": "add_social_api",
+      "category": "API Management"
+    },
+    "add_finance_api": {
+      "title": "API Management: Add Finance API",
+      "command": "add_finance_api",
+      "category": "API Management"
+    },
+    "validate_api": {
+      "title": "API Management: Validate API",
+      "command": "validate_api",
+      "category": "API Management"
+    },
+    "suggest_apis": {
+      "title": "API Management: Suggest APIs",
+      "command": "suggest_apis",
+      "category": "API Management"
+    },
+    "list_apis": {
+      "title": "API Management: List APIs",
+      "command": "list_apis",
+      "category": "API Management"
+    }
+  },
+  "keybindings": {
+    "ctrl+shift+a": "add_weather_api",
+    "ctrl+shift+c": "add_crypto_api",
+    "ctrl+shift+s": "add_social_api",
+    "ctrl+shift+f": "add_finance_api",
+    "ctrl+shift+v": "validate_api",
+    "ctrl+shift+g": "suggest_apis",
+    "ctrl+shift+l": "list_apis"
+  },
+  "settings": {
+    "api_management.enabled": true,
+    "api_management.auto_validate": true,
+    "api_management.auto_format": true
+  }
+}
